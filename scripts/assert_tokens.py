@@ -87,6 +87,29 @@ def main() -> None:
     if "data-theme" not in text and "--bg" not in text:
         fail("SKILL.md missing apply instructions")
 
+    readme = ROOT / "README.md"
+    if not readme.is_file():
+        fail("missing README.md")
+    rtext = readme.read_text(encoding="utf-8")
+    if "docs/usage.md" not in rtext:
+        fail("README.md must link docs/usage.md (component pairing)")
+    if "README.en.md" not in rtext:
+        fail("README.md must link English README.en.md")
+    if "classic-dark-medium" not in rtext:
+        fail("README.md must mention classic-dark-medium")
+
+    usage = ROOT / "docs" / "usage.md"
+    if not usage.is_file():
+        fail("missing docs/usage.md")
+    utext = usage.read_text(encoding="utf-8")
+    for need in ("--ink", "--accent", "--surface", "主按钮", "反模式"):
+        if need not in utext:
+            fail(f"docs/usage.md missing section cue: {need}")
+    if not (ROOT / "docs" / "usage.en.md").is_file():
+        fail("missing docs/usage.en.md")
+    if not (ROOT / "README.en.md").is_file():
+        fail("missing README.en.md")
+
     default = json.loads(
         (ROOT / "tokens" / "semantic" / "classic-dark-medium.json").read_text(encoding="utf-8")
     )

@@ -75,15 +75,15 @@ Contrast only swaps **bg0** (and related deep/surface steps). Accents stay brigh
 5. **Link or paste CSS**:
    - Fastest: copy contents of `css/default.css` (default only)
    - Multi-variant: link `css/all.css` and switch `data-theme`
-6. **Map components**:
+6. **Map components** (full recipe: `docs/usage.md` / `docs/usage.en.md`):
    - page bg → `bg` / `bgDeep`
    - cards/panels → `surface` / `border` / `shadow`
    - body text → `ink`; secondary → `inkMuted` / `inkDim`
-   - primary button / hot accent → `accent` + `onAccent`
-   - links / success-ish → `link` / `aqua`
-   - danger → `red`; warn → `accent2` (yellow)
+   - primary button / hot accent → `accent` + `onAccent` (one primary CTA per region)
+   - links → `link` / `aqua` (**not** orange — orange is for primary actions)
+   - danger → `red`; warn → `accent2` (yellow); success dots → `green`
 7. **Do not invent hex.** If a color is missing, re-read absolute.json; do not approximate with cool grays or blue-purple SaaS gradients.
-8. **Sanity check**: background warm charcoal/cream (not pure `#000` / cold gray); text cream/beige on dark; orange accent present.
+8. **Sanity check**: background warm charcoal/cream (not pure `#000` / cold gray); text cream/beige on dark; orange accent present; links aqua not orange.
 
 ### Minimal `:root` snippet (classic-dark-medium)
 

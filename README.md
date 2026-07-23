@@ -1,96 +1,135 @@
 # gruvbox-theme
 
-**Gruvbox color tokens + Claude/agent skill** so you (or an AI agent) can retheme a web panel without hunting hex codes.
+**Gruvbox 色板令牌 + 组件搭配说明 + Claude/Agent skill**  
+不用再满世界搜 hex，也不用凭感觉乱配文字 / 按钮 / 卡片。
 
-Default: **classic dark medium** — warm charcoal `#282828`, cream text `#ebdbb2`, orange accent `#fe8019`.
+默认主题：**classic-dark-medium**  
+页面底 `#282828` · 正文 `#ebdbb2` · 主强调橙 `#fe8019` · 链接青绿 `#8ec07c`
 
-### All sub-themes at a glance
+> English: [README.en.md](README.en.md)
 
-![All gruvbox-theme variants](docs/compare.svg)
+### 十种子主题一览
 
-Open the interactive wall: [preview/index.html](preview/index.html) · compact strip: [docs/swatch-hint.svg](docs/swatch-hint.svg)
+![全部子主题对照](docs/compare.svg)
 
-Regenerate previews after token edits:
+交互对照墙：[preview/index.html](preview/index.html) · 紧凑色条：[docs/swatch-hint.svg](docs/swatch-hint.svg)
 
-```bash
-python scripts/build_tokens.py
-python scripts/build_preview_svg.py
-python scripts/assert_tokens.py
-```
+---
 
-## Why this exists
+## 仓库里有什么 / 没有什么
 
-Gruvbox is everywhere in terminals and editors, but product UIs still re-type the same hexes (or invent cool-gray fakes). This repo packages:
+| 有 | 没有（故意不做） |
+|----|------------------|
+| 官方绝对色表 + 10 套语义 JSON | 完整 React/Vue 组件库 |
+| 可直接引用的 CSS 变量 | 品牌字体 / 插画规范 |
+| **组件怎么配色的说明书** → [docs/usage.md](docs/usage.md) | 和 Everforest 等「像但不算 gruvbox」的混搭 |
+| 给 AI 用的 `SKILL.md` 接线步骤 | 终端专用 theme 安装包（hex 仍可复用） |
 
-1. Official absolute palette (morhetz)
-2. Semantic tokens agents actually write (`--bg`, `--ink`, `--accent`)
-3. Sub-themes: dark/light × hard/medium/soft, plus Material and Baby
-4. A `SKILL.md` with step-by-step **apply** instructions for Claude Code / similar agents
+简单说：**色板合同 + 搭配教程**，不是另一套 UI kit。
 
-Not a full design system (no component library, no brand voice). Just the palette contract.
+---
 
-## Quick start (human)
+## 组件怎么配（摘要）
+
+完整版请看 **[docs/usage.md](docs/usage.md)**（英文 [usage.en.md](docs/usage.en.md)）。
+
+| 部位 | 用哪个令牌 |
+|------|------------|
+| 页面背景 | `--bg`（更深侧栏 / 代码底 → `--bg-deep`） |
+| 卡片 / 弹窗 | `--surface` + 边 `--border` |
+| 正文 | `--ink` |
+| 说明 / 次要 | `--ink-muted` · 占位 `--ink-dim` |
+| 主按钮 | `--accent` 底 + `--on-accent` 字（一区一个主 CTA） |
+| 次按钮 / 幽灵 | `--surface-2` 或透明 + `--border` |
+| 链接 | `--link`（青绿，**别**和主按钮抢橙色） |
+| 错误 / 危险 | `--red`（文案、描边；少做大红实心块） |
+| 成功点 | `--green` · 警告 `--accent-2` |
+
+**反模式**：冷灰 slate 假深色、正文半透明白字、链接和按钮全上橙色、大面积纯黑/纯白。
+
+---
+
+## 人类快速上手
+
+只上默认暗色：
 
 ```html
 <link rel="stylesheet" href="css/default.css" />
 <body class="gruvbox-apply">
-  <!-- uses classic-dark-medium on :root -->
+  <div class="panel" style="padding:16px;margin:24px;max-width:420px">
+    <h1 style="margin:0 0 8px">面板标题</h1>
+    <p style="color:var(--ink-muted)">次要说明</p>
+    <button class="btn-primary" type="button">主操作</button>
+    <p><a href="#">链接</a></p>
+  </div>
 </body>
 ```
 
-Multi-variant:
+多主题切换：
 
 ```html
 <link rel="stylesheet" href="css/all.css" />
 <html data-theme="classic-dark-hard" class="gruvbox-apply">
 ```
 
-## Quick start (Claude Code agent)
+合法 `data-theme` 见下方子主题表。
+
+---
+
+## 给 Claude Code / Agent
 
 ```bash
 git clone https://github.com/nakamotosai/gruvbox-theme.git ~/.claude/skills/gruvbox-theme
 ```
 
-Then ask: *“用 gruvbox 主题改这个面板”* / *“Apply gruvbox-theme classic-dark-medium to this app”*.
+然后说：「用 gruvbox 主题改这个面板」或  
+`Apply gruvbox-theme classic-dark-medium to this app`。
 
-The skill tells the agent to read `tokens/semantic/<id>.json` and wire CSS variables — not invent colors.
+Agent 会读 `SKILL.md` → `tokens/semantic/<id>.json` → 按 [docs/usage.md](docs/usage.md) 把令牌接到组件，**禁止瞎编 hex**。
 
-## Sub-themes
+---
 
-| id | notes |
-|----|--------|
-| `classic-dark-medium` | **Default** · official medium |
-| `classic-dark-hard` | bg0 `#1d2021` |
-| `classic-dark-soft` | bg0 `#32302f` |
-| `classic-light-*` | cream paper + faded accents |
-| `material-dark-*` | sainnhe Material accents (softer) |
-| `baby-dark-medium` | gruvbox-baby chrome |
+## 子主题
 
-Contrast only changes background depth; classic dark accents stay bright orange/aqua/etc.
+| id | 说明 |
+|----|------|
+| `classic-dark-medium` | **默认** · 官方 medium |
+| `classic-dark-hard` | 更深底 `#1d2021` |
+| `classic-dark-soft` | 略浅底 `#32302f` |
+| `classic-light-*` | 奶油纸底 + 褪色强调色 |
+| `material-dark-*` | sainnhe Material 柔和强调色 |
+| `baby-dark-medium` | gruvbox-baby 风格 chrome |
 
-## Layout
+对比度（hard/medium/soft）**主要换背景深度**；classic 暗色强调色仍是 bright 橙 / 青等。
+
+---
+
+## 目录
 
 ```
-SKILL.md                      # agent entry
+SKILL.md                      # Agent 入口
 tokens/
-  absolute.json               # full official hex table
-  index.json                  # catalog
-  semantic/*.json             # one file per sub-theme
+  absolute.json               # 官方绝对色
+  index.json                  # 目录与默认 id
+  semantic/*.json             # 每套主题的语义色
 css/
-  default.css                 # fastest drop-in
-  all.css                     # everything
+  default.css                 # 最快：默认主题
+  all.css                     # 全部主题 + 基础 chrome
   absolute.css | themes.css | apply.css
 docs/
-  compare.svg                 # README multi-theme wall (all 10)
-  swatch-hint.svg             # compact family strip
-preview/index.html            # interactive compare wall
-scripts/build_tokens.py       # regenerate tokens + CSS
-scripts/build_preview_svg.py  # regenerate compare art
-scripts/assert_tokens.py      # CI-ish check
-references/                   # research notes
+  usage.md · usage.en.md      # 组件搭配说明书
+  compare.svg                 # README 全主题墙
+  swatch-hint.svg             # 紧凑色条
+preview/index.html            # 可点对照墙
+scripts/                      # 生成 token / 预览 / 断言
+references/                   # 研究笔记
+README.md                     # 本文件（中文）
+README.en.md                  # English
 ```
 
-## Verify
+---
+
+## 校验
 
 ```bash
 python scripts/build_tokens.py
@@ -98,19 +137,21 @@ python scripts/build_preview_svg.py
 python scripts/assert_tokens.py
 ```
 
-Open `preview/index.html` in a browser, or view `docs/compare.svg` in the README.
+浏览器打开 `preview/index.html`，或直接看 README 里的 `docs/compare.svg`。
 
-## Credits
+---
 
-- [morhetz/gruvbox](https://github.com/morhetz/gruvbox) — classic palette (MIT/X11)
-- [sainnhe/gruvbox-material](https://github.com/sainnhe/gruvbox-material) — material accents (MIT)
-- [luisiacc/gruvbox-baby](https://github.com/luisiacc/gruvbox-baby) — baby reference
+## 致谢
 
-## License
+- [morhetz/gruvbox](https://github.com/morhetz/gruvbox) — 经典色板（MIT/X11）
+- [sainnhe/gruvbox-material](https://github.com/sainnhe/gruvbox-material) — Material 强调色（MIT）
+- [luisiacc/gruvbox-baby](https://github.com/luisiacc/gruvbox-baby) — Baby 参考
 
-MIT for this packaging and skill text. Upstream palettes remain under their licenses (see `LICENSE`).
+## 许可
 
-## Related
+本仓库打包与 skill 文本为 **MIT**。上游色板仍遵循各自许可（见 `LICENSE`）。
 
-- [sai-harness](https://github.com/nakamotosai/sai-harness) — personal Claude Code harness notes
-- Site: [saaaai.com](https://saaaai.com)
+## 相关
+
+- [sai-harness](https://github.com/nakamotosai/sai-harness) — 个人 Claude Code 工具链笔记  
+- 站点：[saaaai.com](https://saaaai.com)
