@@ -451,6 +451,14 @@ def main() -> None:
     print(f"wrote {len(themes)} themes → {SEMANTIC}")
     print(f"css → {CSS}")
 
+    # keep README compare art in sync when tokens rebuild
+    try:
+        from build_preview_svg import main as build_svg
+
+        build_svg()
+    except Exception as exc:  # noqa: BLE001 — optional companion script
+        print(f"note: preview svg not rebuilt ({exc})")
+
 
 if __name__ == "__main__":
     main()

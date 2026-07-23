@@ -4,7 +4,19 @@
 
 Default: **classic dark medium** — warm charcoal `#282828`, cream text `#ebdbb2`, orange accent `#fe8019`.
 
-[![preview](docs/swatch-hint.svg)](preview/index.html)
+### All sub-themes at a glance
+
+![All gruvbox-theme variants](docs/compare.svg)
+
+Open the interactive wall: [preview/index.html](preview/index.html) · compact strip: [docs/swatch-hint.svg](docs/swatch-hint.svg)
+
+Regenerate previews after token edits:
+
+```bash
+python scripts/build_tokens.py
+python scripts/build_preview_svg.py
+python scripts/assert_tokens.py
+```
 
 ## Why this exists
 
@@ -59,29 +71,34 @@ Contrast only changes background depth; classic dark accents stay bright orange/
 ## Layout
 
 ```
-SKILL.md                 # agent entry
+SKILL.md                      # agent entry
 tokens/
-  absolute.json          # full official hex table
-  index.json             # catalog
-  semantic/*.json        # one file per sub-theme
+  absolute.json               # full official hex table
+  index.json                  # catalog
+  semantic/*.json             # one file per sub-theme
 css/
-  default.css            # fastest drop-in
-  all.css                # everything
+  default.css                 # fastest drop-in
+  all.css                     # everything
   absolute.css | themes.css | apply.css
-preview/index.html       # swatch wall
-scripts/build_tokens.py  # regenerate
-scripts/assert_tokens.py # CI-ish check
-references/              # research notes
+docs/
+  compare.svg                 # README multi-theme wall (all 10)
+  swatch-hint.svg             # compact family strip
+preview/index.html            # interactive compare wall
+scripts/build_tokens.py       # regenerate tokens + CSS
+scripts/build_preview_svg.py  # regenerate compare art
+scripts/assert_tokens.py      # CI-ish check
+references/                   # research notes
 ```
 
 ## Verify
 
 ```bash
 python scripts/build_tokens.py
+python scripts/build_preview_svg.py
 python scripts/assert_tokens.py
 ```
 
-Open `preview/index.html` in a browser.
+Open `preview/index.html` in a browser, or view `docs/compare.svg` in the README.
 
 ## Credits
 

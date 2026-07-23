@@ -70,6 +70,14 @@ def main() -> None:
         if not (ROOT / "css" / name).is_file():
             fail(f"missing css/{name}")
 
+    compare = ROOT / "docs" / "compare.svg"
+    if not compare.is_file():
+        fail("missing docs/compare.svg — run build_preview_svg.py")
+    svg = compare.read_text(encoding="utf-8")
+    for need in ("classic-dark-medium", "classic-light-medium", "material-dark-medium", "baby-dark-medium"):
+        if need not in svg:
+            fail(f"compare.svg missing theme id {need}")
+
     skill = ROOT / "SKILL.md"
     if not skill.is_file():
         fail("missing SKILL.md")
