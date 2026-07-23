@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="classic-dark-medium" class="gruvbox-apply">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>gruvbox-theme preview</title>
+  <link rel="stylesheet" href="../css/all.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      padding: 24px;
+      background: var(--bg-deep, #1d2021);
+      color: var(--ink, #ebdbb2);
+      font: 14px/1.5 system-ui, "Segoe UI", sans-serif;
+    }
+    h1 { font-size: 1.35rem; margin: 0 0 4px; }
+    .sub { color: var(--ink-muted); margin-bottom: 20px; }
+    .bar {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      margin-bottom: 20px;
+    }
+    select, button {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font: inherit;
+    }
+    button.primary {
+      background: var(--accent);
+      color: var(--on-accent);
+      border-color: transparent;
+      font-weight: 600;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .swatch {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .swatch .chip { height: 56px; }
+    .swatch .meta { padding: 8px 10px; font-size: 12px; }
+    .swatch code { color: var(--ink-muted); font-size: 11px; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      max-width: 520px;
+      box-shadow: var(--shadow);
+    }
+    .panel h2 { margin: 0 0 8px; font-size: 1.1rem; }
+    .panel p { margin: 0 0 12px; color: var(--ink-muted); }
+    a { color: var(--link); }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      padding: 4px 10px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .pill.ok { color: var(--green); }
+    .pill.warn { color: var(--accent-2); }
+    .pill.err { color: var(--red); }
+  </style>
+</head>
+<body>
+  <h1>gruvbox-theme</h1>
+  <p class="sub">Swatch wall · switch <code>data-theme</code> · default classic-dark-medium</p>
+
+  <div class="bar">
+    <label>
+      Theme
+      <select id="theme"></select>
+    </label>
+    <button class="primary" type="button" id="apply">Apply</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="panel">
+    <h2>Sample panel</h2>
+    <p>Warm charcoal surfaces, cream ink, orange primary. Links use aqua.</p>
+    <div class="row" style="margin-bottom:12px">
+      <button class="primary" type="button">Primary</button>
+      <button type="button">Ghost</button>
+    </div>
+    <div class="row">
+      <span class="pill ok">green</span>
+      <span class="pill warn">yellow</span>
+      <span class="pill err">red</span>
+      <a href="#">aqua link</a>
+    </div>
+  </div>
+
+  <script type="module">
+    const KEYS = [
+      ["bg", "bg"], ["bgDeep", "bg-deep"], ["surface", "surface"],
+      ["surface2", "surface-2"], ["border", "border"], ["ink", "ink"],
+      ["inkMuted", "ink-muted"], ["accent", "accent"], ["accent2", "accent-2"],
+      ["red", "red"], ["green", "green"], ["aqua", "aqua"],
+      ["blue", "blue"], ["purple", "purple"],
+    ];
+
+    async function loadIndex() {
+      const res = await fetch("../tokens/index.json");
+      return res.json();
+    }
+
+    function cssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function paint() {
+      const grid = document.getElementById("grid");
+      grid.innerHTML = "";
+      for (const [label, css] of KEYS) {
+        const hex = cssVar(`--${css}`) || cssVar(`--gb-${css}`) || "—";
+        const el = document.createElement("div");
+        el.className = "swatch";
+        el.innerHTML = `<div class="chip" style="background:${hex}"></div>
+          <div class="meta"><strong>${label}</strong><br><code>${hex}</code></div>`;
+        grid.appendChild(el);
+      }
+    }
+
+    const idx = await loadIndex();
+    const sel = document.getElementById("theme");
+    for (const t of idx.themes) {
+      const o = document.createElement("option");
+      o.value = t.id;
+      o.textContent = t.name + (t.default ? " ★" : "");
+      if (t.id === idx.default) o.selected = true;
+      sel.appendChild(o);
+    }
+
+    function apply(id) {
+      document.documentElement.setAttribute("data-theme", id);
+      document.documentElement.className = `theme-${id} gruvbox-apply`;
+      paint();
+    }
+
+    document.getElementById("apply").onclick = () => apply(sel.value);
+    sel.onchange = () => apply(sel.value);
+    apply(sel.value);
+  </script>
+</body>
+</html>
