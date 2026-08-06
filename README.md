@@ -1,4 +1,4 @@
-# gruvbox-theme
+<img alt="gruvbox-theme hero" width="100%" src="assets/readme/hero.svg">
 
 **Gruvbox 色板令牌 + 组件搭配说明 + Claude/Agent skill**  
 不用再满世界搜 hex，也不用凭感觉乱配文字 / 按钮 / 卡片。
@@ -8,7 +8,9 @@
 
 > English: [README.en.md](README.en.md)
 
-### 十种子主题一览
+---
+
+## 十种子主题一览
 
 ![全部子主题对照](docs/compare.svg)
 
@@ -49,9 +51,9 @@
 
 ---
 
-## 人类快速上手
+## 快速上手
 
-只上默认暗色：
+### 人类：只上默认暗色
 
 ```html
 <link rel="stylesheet" href="css/default.css" />
@@ -65,7 +67,7 @@
 </body>
 ```
 
-多主题切换：
+### 人类：多主题切换
 
 ```html
 <link rel="stylesheet" href="css/all.css" />
@@ -74,9 +76,7 @@
 
 合法 `data-theme` 见下方子主题表。
 
----
-
-## 给 Claude Code / Agent
+### Claude Code / Agent
 
 ```bash
 git clone https://github.com/nakamotosai/gruvbox-theme.git ~/.claude/skills/gruvbox-theme
@@ -123,6 +123,7 @@ docs/
 preview/index.html            # 可点对照墙
 scripts/                      # 生成 token / 预览 / 断言
 references/                   # 研究笔记
+assets/readme/hero.svg        # README 首屏 hero
 README.md                     # 本文件（中文）
 README.en.md                  # English
 ```

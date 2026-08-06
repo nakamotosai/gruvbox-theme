@@ -1,5 +1,7 @@
 # gruvbox-theme
 
+<img alt="gruvbox-theme hero" width="100%" src="assets/readme/hero.svg">
+
 **Gruvbox color tokens + UI pairing guide + Claude/agent skill**  
 Stop hunting hex codes — and stop guessing which color goes on text, buttons, and cards.
 
@@ -113,6 +115,7 @@ docs/
 preview/index.html
 scripts/
 references/
+assets/readme/hero.svg        # README hero banner
 README.md                     # Chinese (primary)
 README.en.md                  # this file
 ```
