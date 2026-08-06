@@ -93,8 +93,8 @@ def main() -> None:
     rtext = readme.read_text(encoding="utf-8")
     if "docs/usage.md" not in rtext:
         fail("README.md must link docs/usage.md (component pairing)")
-    if "README.en.md" not in rtext:
-        fail("README.md must link English README.en.md")
+    if "README.zh-CN.md" not in rtext or "README.ja.md" not in rtext:
+        fail("README.md must link zh-CN/ja language switcher")
     if "classic-dark-medium" not in rtext:
         fail("README.md must mention classic-dark-medium")
 
@@ -107,8 +107,10 @@ def main() -> None:
             fail(f"docs/usage.md missing section cue: {need}")
     if not (ROOT / "docs" / "usage.en.md").is_file():
         fail("missing docs/usage.en.md")
-    if not (ROOT / "README.en.md").is_file():
-        fail("missing README.en.md")
+    if not (ROOT / "README.zh-CN.md").is_file():
+        fail("missing README.zh-CN.md")
+    if not (ROOT / "README.ja.md").is_file():
+        fail("missing README.ja.md")
 
     default = json.loads(
         (ROOT / "tokens" / "semantic" / "classic-dark-medium.json").read_text(encoding="utf-8")
